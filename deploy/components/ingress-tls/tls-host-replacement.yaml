@@ -1,0 +1,12 @@
+source:
+  kind: ConfigMap
+  name: existing-single-inrepo-port-ingress-autodeploy-20251015165414-environment-values
+  fieldPath: data.HOSTNAME_PLACEHOLDER
+targets:
+- select:
+    kind: Ingress
+    name: existing-single-inrepo-port-ingress-autodeploy-20251015165414
+  fieldPaths:
+    - spec.tls.*.hosts.[=HOSTNAME_PLACEHOLDER]
+  options:
+    create: true
